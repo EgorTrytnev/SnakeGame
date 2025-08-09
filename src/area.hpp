@@ -3,6 +3,7 @@
 #include "eat.hpp"
 #include <vector>
 #include <iostream>
+#include <ncurses.h>
 namespace SnakeApp{
     class Area
     {

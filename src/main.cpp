@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cmath>
+#include <ncurses.h>
 
 #include "snake.hpp"
 #include "area.hpp"
@@ -7,6 +8,10 @@
 
 
 int main(){
+
+    initscr();
+    cbreak();
+    noecho();
 
     SnakeApp::Area *area = new SnakeApp::Area(20, 20);
 
@@ -24,12 +29,12 @@ int main(){
     
 
     bool gameEnd = false;
+    char command;
     while (!gameEnd)
     {
         
-        
-        char command;
-        std::cin >> command;
+
+        command = getch();
 
         switch (command) {
             case 'w':
@@ -68,6 +73,7 @@ int main(){
     if(gameEnd){
         std::cout << "gameOver!" << std::endl;
     }
+    endwin();
     
     return 0;
 }

@@ -46,19 +46,20 @@ namespace SnakeApp{
         return 0;
 
     }
-    void Area::printAreaAndSnake(const std::vector<partOfSnake> snake, SnakeApp::Eat *eat){    
+    void Area::printAreaAndSnake(const std::vector<partOfSnake> snake, SnakeApp::Eat *eat){   
+        clear(); 
         for(int i = 0; i < width; i++){
             for(int j = 0; j < height; j++){
                 if(arrayArea[i][j] == 0){
-                    std::cout << "  ";
+                    mvprintw(i, j * 2, ". ");
                 }else if(arrayArea[i][j] == 1){
-                    std::cout << "1 ";
+                    mvprintw(i, j * 2, "1 ");
                 }
                 else{
-                    std::cout << "2 ";
+                    mvprintw(i, j * 2, "2 ");
                 }
             }
-            std::cout << "\n";
+            refresh();
         }
     }
     
